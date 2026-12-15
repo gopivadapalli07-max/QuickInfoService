@@ -22,7 +22,7 @@
 
     <form class="search-form" @onsubmit="SearchCurrentTerm" @onsubmit:preventDefault>
         <label class="visually-hidden" for="quick-info-search">Search .NET concepts</label>
-        <input id="quick-info-search" @bind="SearchTerm" @bind:event="oninput" placeholder="Try “Blazor” or “LINQ”" autocomplete="off" />
+        <input id="quick-info-search" value="@SearchTerm" @oninput="SearchAsYouType" placeholder="Try “Blazor” or “LINQ”" autocomplete="off" />
         <button type="submit">Search <span aria-hidden="true">→</span></button>
     </form>
 
@@ -48,6 +48,15 @@
     protected override void OnInitialized()
     {
         Entries = QuickInfo.GetAll();
+    }
+
+    private void SearchAsYouType(ChangeEventArgs args)
+    {
+        SearchTerm = args.Value?.ToString() ?? string.Empty;
+        if (QuickInfo.Find(SearchTerm) is not null)
+        {
+            NavigateToTerm(SearchTerm);
+        }
     }
 
     private void SearchCurrentTerm()
