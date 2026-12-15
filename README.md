@@ -10,7 +10,7 @@ From this directory:
 dotnet run
 ```
 
-Open the local URL printed by `dotnet run` and search for a term such as `Blazor`, `LINQ`, or `async/await`.
+Open the local URL printed by `dotnet run` and type a term such as `Blazor`, `LINQ`, or `async/await`; entering a recognized topic navigates directly to its detail page. You can also select a topic button or press Search.
 
 ## API
 
