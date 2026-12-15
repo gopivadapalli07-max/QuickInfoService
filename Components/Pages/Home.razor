@@ -1,0 +1,93 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@inject QuickInfoService.Services.QuickInfoService QuickInfo
+
+<PageTitle>Quick Info | .NET starter</PageTitle>
+
+<section class="hero">
+    <p class="eyebrow">A .NET starter demo</p>
+    <h1>Quick answers for <span>.NET</span></h1>
+    <p class="hero-copy">Explore a few familiar concepts, with one small service powering both this UI and a JSON API.</p>
+</section>
+
+<section class="lookup-panel" aria-labelledby="lookup-heading">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">QUICK INFO</p>
+            <h2 id="lookup-heading">Look up a concept</h2>
+        </div>
+        <a class="api-link" href="/api/quick-info" target="_blank" rel="noreferrer">View API <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <form class="search-form" @onsubmit="SearchCurrentTerm" @onsubmit:preventDefault>
+        <label class="visually-hidden" for="quick-info-search">Search .NET concepts</label>
+        <input id="quick-info-search" @bind="SearchTerm" @bind:event="oninput" placeholder="Try “Blazor” or “LINQ”" autocomplete="off" />
+        <button type="submit">Search <span aria-hidden="true">→</span></button>
+    </form>
+
+    <div class="suggestions" aria-label="Suggested concepts">
+        @foreach (var entry in Entries)
+        {
+            <button type="button" class="suggestion @(Selected?.Term == entry.Term ? "selected" : null)" @onclick="() => ShowTerm(entry.Term)">@entry.Term</button>
+        }
+    </div>
+
+    <div class="result" aria-live="polite">
+        @if (Selected is not null)
+        {
+            <article class="info-card">
+                <div class="result-heading">
+                    <div>
+                        <span class="category">@Selected.Category</span>
+                        <h2>@Selected.Term</h2>
+                    </div>
+                    <span class="result-mark" aria-hidden="true">i</span>
+                </div>
+                <p class="summary">@Selected.Summary</p>
+                <div class="code-block">
+                    <div class="code-label">SIGNATURE</div>
+                    <code>@Selected.Signature</code>
+                </div>
+                <div class="code-block example-block">
+                    <div class="code-label">EXAMPLE</div>
+                    <pre><code>@Selected.Example</code></pre>
+                </div>
+            </article>
+        }
+        else if (HasSearched)
+        {
+            <div class="empty-state" role="status">No result for <strong>@SearchTerm</strong>. Try one of the suggested terms.</div>
+        }
+    </div>
+</section>
+
+<footer class="page-footer">
+    <span>Built with ASP.NET Core and Blazor</span>
+    <span>Backend <code>QuickInfoService</code> <span class="status-dot" aria-label="ready"></span></span>
+</footer>
+
+@code {
+    private IReadOnlyCollection<QuickInfoService.Services.QuickInfoEntry> Entries = [];
+    private QuickInfoService.Services.QuickInfoEntry? Selected;
+    private string SearchTerm = "Blazor";
+    private bool HasSearched;
+
+    protected override void OnInitialized()
+    {
+        Entries = QuickInfo.GetAll();
+        Selected = QuickInfo.Find(SearchTerm);
+    }
+
+    private void SearchCurrentTerm()
+    {
+        HasSearched = true;
+        Selected = QuickInfo.Find(SearchTerm);
+    }
+
+    private void ShowTerm(string term)
+    {
+        SearchTerm = term;
+        HasSearched = true;
+        Selected = QuickInfo.Find(term);
+    }
+}
