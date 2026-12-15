@@ -1,0 +1,7 @@
+C:\Users\VADAP\AppData\Local\Temp\quickinfoservice-publish-check\QuickInfoService.exe
+C:\Users\VADAP\AppData\Local\Temp\quickinfoservice-publish-check\appsettings.Development.json
+C:\Users\VADAP\AppData\Local\Temp\quickinfoservice-publish-check\appsettings.json
+C:\Users\VADAP\AppData\Local\Temp\quickinfoservice-publish-check\QuickInfoService.dll
+C:\Users\VADAP\AppData\Local\Temp\quickinfoservice-publish-check\QuickInfoService.runtimeconfig.json
+C:\Users\VADAP\AppData\Local\Temp\quickinfoservice-publish-check\QuickInfoService.pdb
+C:\Users\VADAP\AppData\Local\Temp\quickinfoservice-publish-check\QuickInfoService.deps.json
