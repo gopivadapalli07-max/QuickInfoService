@@ -1,0 +1,49 @@
+@page "/quick-info"
+@rendermode InteractiveServer
+@inject QuickInfoService.Services.QuickInfoService LookupService
+
+<PageTitle>@(Entry is null ? "Topic not found | Quick Info" : $"{Entry.Term} | Quick Info")</PageTitle>
+
+<section class="detail-page">
+    <a class="back-link" href="/">← Back to search</a>
+
+    @if (Entry is not null)
+    {
+        <p class="eyebrow detail-eyebrow">QUICK INFO · @Entry.Category.ToUpperInvariant()</p>
+        <h1 class="detail-title">@Entry.Term</h1>
+        <p class="detail-summary">@Entry.Summary</p>
+
+        <section class="detail-section" aria-labelledby="signature-heading">
+            <h2 id="signature-heading">Signature</h2>
+            <div class="code-block">
+                <code>@Entry.Signature</code>
+            </div>
+        </section>
+
+        <section class="detail-section" aria-labelledby="example-heading">
+            <h2 id="example-heading">Example</h2>
+            <div class="code-block example-block">
+                <pre><code>@Entry.Example</code></pre>
+            </div>
+        </section>
+    }
+    else
+    {
+        <div class="empty-state" role="status">
+            <h1>Topic not found</h1>
+            <p>We couldn't find Quick Info for “@Term”. Choose a topic from the search page.</p>
+        </div>
+    }
+</section>
+
+<footer class="page-footer">
+    <span>Built with ASP.NET Core and Blazor</span>
+    <span>Backend <code>QuickInfoService</code> <span class="status-dot" aria-label="ready"></span></span>
+</footer>
+
+@code {
+    [SupplyParameterFromQuery(Name = "term")]
+    public string? Term { get; set; }
+
+    private QuickInfoService.Services.QuickInfoEntry? Entry => LookupService.Find(Term);
+}

@@ -113,6 +113,18 @@ a { color: inherit; }
 .suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 23px; }
 .suggestion { padding: 6px 11px; border: 1px solid #e6ebe7; border-radius: 999px; background: #f8faf8; color: #68756d; font-size: 11px; cursor: pointer; }
 .suggestion:hover, .suggestion.selected { border-color: #c4decc; background: #eff7f1; color: #286044; }
+.search-hint { margin: 0; color: #89938d; font-size: 12px; }
+.detail-page { width: min(680px, 100%); margin: 55px auto 0; padding: 29px; border: 1px solid #e4e9e5; border-radius: 15px; background: #fff; box-shadow: 0 18px 50px rgba(37, 61, 47, .055); }
+.back-link { display: inline-block; margin-bottom: 30px; color: #337550; font-size: 12px; font-weight: 600; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.detail-eyebrow { margin: 0 0 11px; color: #43815a; }
+.detail-title { margin: 0; font-size: clamp(30px, 5vw, 40px); letter-spacing: -1.5px; }
+.detail-summary { margin: 13px 0 25px; color: #647169; font-size: 14px; line-height: 1.75; }
+.detail-section { margin-top: 22px; }
+.detail-section h2 { margin: 0 0 8px; color: #68756d; font-family: Consolas, monospace; font-size: 10px; letter-spacing: 1.1px; text-transform: uppercase; }
+.detail-section .code-block { margin-top: 0; }
+.detail-page .empty-state h1 { margin: 0 0 10px; color: #1d2925; font-size: 26px; }
+.detail-page .empty-state p { line-height: 1.6; }
 .info-card { padding: 21px 0 0; border-top: 1px solid #edf0ed; }
 .result-heading { align-items: flex-start; }
 .category { color: #43815a; font-family: Consolas, monospace; font-size: 10px; }
@@ -135,7 +147,8 @@ code, pre { font-family: Consolas, monospace; }
 @media (max-width: 600px) {
     .site-header { height: 64px; }
     .hero { padding: 50px 0 28px; }
-    .lookup-panel { padding: 20px 17px; }
+    .lookup-panel, .detail-page { padding: 20px 17px; }
+    .detail-page { margin-top: 32px; }
     .search-form button { padding: 0 13px; }
     .page-footer { align-items: flex-start; flex-direction: column; }
 }
