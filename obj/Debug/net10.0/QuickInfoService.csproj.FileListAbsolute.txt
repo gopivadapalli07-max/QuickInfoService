@@ -33,7 +33,6 @@ C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10
 C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\scopedcss\projectbundle\QuickInfoService.bundle.scp.css
 C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\compressed\7bt2489y5r-{0}-rjdcloqhyr-rjdcloqhyr.gz
 C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\compressed\cxqc58wm9e-{0}-qwf0uk3qla-qwf0uk3qla.gz
-C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\compressed\sc5nl2cxc3-{0}-ozzoy12vor-ozzoy12vor.gz
 C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\compressed\0u4ttrcoem-{0}-bqjiyaj88i-bqjiyaj88i.gz
 C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\compressed\yij44dd1j2-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\compressed\dvmgecixb2-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -96,3 +95,5 @@ C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10
 C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\QuickInfoService.genruntimeconfig.cache
 C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\ref\QuickInfoService.dll
 C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\QuickInf.73E6FB92.Up2Date
+C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\QuickInfoService.sourcelink.json
+C:\users\vadap\source\repos\gopivadapalli07-max\QuickInfoService\obj\Debug\net10.0\compressed\sc5nl2cxc3-{0}-tgo7m6jdni-tgo7m6jdni.gz

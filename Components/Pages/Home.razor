@@ -1,6 +1,7 @@
 ﻿@page "/"
 @rendermode InteractiveServer
 @inject QuickInfoService.Services.QuickInfoService QuickInfo
+@inject NavigationManager Navigation
 
 <PageTitle>Quick Info | .NET starter</PageTitle>
 
@@ -28,37 +29,11 @@
     <div class="suggestions" aria-label="Suggested concepts">
         @foreach (var entry in Entries)
         {
-            <button type="button" class="suggestion @(Selected?.Term == entry.Term ? "selected" : null)" @onclick="() => ShowTerm(entry.Term)">@entry.Term</button>
+            <button type="button" class="suggestion" @onclick="() => ShowTerm(entry.Term)">@entry.Term</button>
         }
     </div>
 
-    <div class="result" aria-live="polite">
-        @if (Selected is not null)
-        {
-            <article class="info-card">
-                <div class="result-heading">
-                    <div>
-                        <span class="category">@Selected.Category</span>
-                        <h2>@Selected.Term</h2>
-                    </div>
-                    <span class="result-mark" aria-hidden="true">i</span>
-                </div>
-                <p class="summary">@Selected.Summary</p>
-                <div class="code-block">
-                    <div class="code-label">SIGNATURE</div>
-                    <code>@Selected.Signature</code>
-                </div>
-                <div class="code-block example-block">
-                    <div class="code-label">EXAMPLE</div>
-                    <pre><code>@Selected.Example</code></pre>
-                </div>
-            </article>
-        }
-        else if (HasSearched)
-        {
-            <div class="empty-state" role="status">No result for <strong>@SearchTerm</strong>. Try one of the suggested terms.</div>
-        }
-    </div>
+    <p class="search-hint">Choose a topic or enter a term to see its complete Quick Info.</p>
 </section>
 
 <footer class="page-footer">
@@ -68,26 +43,29 @@
 
 @code {
     private IReadOnlyCollection<QuickInfoService.Services.QuickInfoEntry> Entries = [];
-    private QuickInfoService.Services.QuickInfoEntry? Selected;
-    private string SearchTerm = "Blazor";
-    private bool HasSearched;
+    private string SearchTerm = string.Empty;
 
     protected override void OnInitialized()
     {
         Entries = QuickInfo.GetAll();
-        Selected = QuickInfo.Find(SearchTerm);
     }
 
     private void SearchCurrentTerm()
     {
-        HasSearched = true;
-        Selected = QuickInfo.Find(SearchTerm);
+        NavigateToTerm(SearchTerm);
     }
 
     private void ShowTerm(string term)
     {
         SearchTerm = term;
-        HasSearched = true;
-        Selected = QuickInfo.Find(term);
+        NavigateToTerm(term);
+    }
+
+    private void NavigateToTerm(string term)
+    {
+        if (!string.IsNullOrWhiteSpace(term))
+        {
+            Navigation.NavigateTo($"/quick-info?term={Uri.EscapeDataString(term.Trim())}");
+        }
     }
 }
