@@ -15,7 +15,7 @@ Open the local URL printed by `dotnet run` and type a term such as `Blazor`, `LI
 ## API
 
 - `GET /api/quick-info` lists the available entries.
-- `GET /api/quick-info/{term}` returns one entry, for example `/api/quick-info/Blazor`.
+- `GET /api/quick-info/{term}` returns one entry, for example `/api/quick-info/Blazor`. Terms containing a slash also work, either as is (`/api/quick-info/async/await`) or encoded (`/api/quick-info/async%2Fawait`).
 - An unknown term returns `404 Not Found`.
 
 The sample data is intentionally in-memory so the UI and backend can be extended independently without a database or external service.
