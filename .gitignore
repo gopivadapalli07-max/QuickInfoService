@@ -15,7 +15,7 @@ artifacts/
 
 # Publish profiles and Azure publish settings (can contain credentials)
 *.pubxml.user
-*.publishsettings
+*.[Pp]ublish[Ss]ettings
 
 # Test results and coverage
 [Tt]est[Rr]esults/
