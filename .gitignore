@@ -1,0 +1,42 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+/publish/
+artifacts/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Publish profiles and Azure publish settings (can contain credentials)
+*.pubxml.user
+*.[Pp]ublish[Ss]ettings
+
+# Test results and coverage
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+coverage*.xml
+coverage*.json
+
+# NuGet packages
+*.nupkg
+*.snupkg
+
+# Logs
+*.log
+*.binlog
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
