@@ -22,11 +22,11 @@ The sample data is intentionally in-memory so the UI and backend can be extended
 
 ## Deploy to Azure App Service
 
-The GitHub Actions workflow at `.github/workflows/deploy-azure.yml` builds and publishes the app on pull requests and pushes to `main`. It deploys to App Service on pushes to `main`; manual runs deploy only when started from `main`.
+Two GitHub Actions workflows run in this repository:
 
-Configure these repository variables in **Settings → Secrets and variables → Actions → Variables**:
+- `.github/workflows/main_gopivadapalli07.yml` builds the app and deploys it to the `gopivadapalli07` App Service on pushes to `main` and on manual runs.
+- `.github/workflows/deploy-azure.yml` only checks that the app builds, on pull requests and pushes to `main`. It does not deploy.
 
-- `AZURE_WEBAPP_NAME`: the existing App Service name.
-- `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID`: the Microsoft Entra application and Azure subscription identifiers for GitHub OIDC.
+The deployment workflow signs in with the `AZUREAPPSERVICE_CLIENTID_*`, `AZUREAPPSERVICE_TENANTID_*`, and `AZUREAPPSERVICE_SUBSCRIPTIONID_*` repository secrets, found in **Settings → Secrets and variables → Actions → Secrets**.
 
 Configure a federated identity credential on the Entra application for this repository's `main` branch (subject `repo:<OWNER>/<REPOSITORY>:ref:refs/heads/main`) and grant its service principal only the permissions needed to deploy to the target App Service. The workflow uses OIDC; do not add a publish profile or client secret.
